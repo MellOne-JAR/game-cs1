@@ -1025,16 +1025,19 @@
       </div>
     </div>
 
-    <!-- 손님 영역 (ASSETS 이미지 또는 어두운 카드 + 대사) -->
+    <!-- 손님 영역 (ASSETS 실사 이미지 또는 어두운 카드 + 감정표현 + 말풍선) -->
     <section class="customer-panel pixel-box" aria-label="손님 정보 및 대사">
       <div class="asset-slot customer-asset-slot" id="customerAssetSlot"></div>
 
       <div class="customer-content">
         <div class="customer-meta">
-          <span class="customer-name-tag" id="customerTag">손님 #1</span>
+          <div class="customer-meta-left">
+            <span class="customer-name-tag" id="customerTag">손님 #1</span>
+            <span class="customer-emotion-tag" id="customerEmotionTag">· 감정: 대기 / 요청 중</span>
+          </div>
           <span class="customer-desc" id="customerAppearance">대기 중</span>
         </div>
-        <div class="speech-box">
+        <div class="speech-box" id="speechBox">
           <div id="dialogueMain">시작 버튼을 누르면 첫 번째 손님이 들어옵니다.</div>
           <div class="speech-sub">
             <span id="dialogueClaimLeft">요청 내용: 대기 중</span>
