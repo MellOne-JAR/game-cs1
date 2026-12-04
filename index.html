@@ -295,12 +295,12 @@
       background: var(--deny);
     }
 
-    /* === 2. 손님 영역 (어두운 카드 / ASSETS <img> + 말풍선) === */
+    /* === 2. 손님 영역 (어두운 카드 / ASSETS <img> + 감정표현 + 말풍선) === */
     .customer-panel {
       background: var(--bg-panel);
       padding: 8px 12px;
       display: grid;
-      grid-template-columns: 112px 1fr;
+      grid-template-columns: 124px 1fr;
       gap: 12px;
       align-items: stretch;
       flex-shrink: 0;
@@ -318,9 +318,45 @@
     }
 
     .customer-asset-slot {
-      height: 98px;
-      min-height: 98px;
+      height: 112px;
+      min-height: 112px;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
+    .customer-asset-slot.react-approve {
+      border-color: var(--approve);
+      box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.45);
+      animation: reactPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .customer-asset-slot.react-deny {
+      border-color: var(--deny);
+      box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.5);
+      animation: reactPop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @keyframes reactPop {
+      0% { transform: scale(0.95); }
+      60% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+
+    .emotion-scrim {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      padding: 14px 6px 4px;
+      background: linear-gradient(to top, rgba(7, 9, 13, 0.92) 0%, rgba(7, 9, 13, 0.55) 60%, transparent 100%);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 0.02em;
+      pointer-events: none;
+    }
+
+    .emotion-scrim.ok { color: #86efac; }
+    .emotion-scrim.bad { color: #fca5a5; }
 
     .doc-asset-slot {
       height: 40px;
@@ -329,8 +365,8 @@
     }
 
     .id-photo-slot {
-      width: 66px;
-      height: 78px;
+      width: 68px;
+      height: 82px;
       flex-shrink: 0;
       border-color: #1e293b;
     }
@@ -339,12 +375,17 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      object-position: center 18%;
       display: block;
-      image-rendering: pixelated;
+    }
+
+    .id-photo-slot .asset-img {
+      object-position: center 16%;
+      filter: contrast(1.04) saturate(0.94);
     }
 
     .doc-asset-slot .asset-img {
-      object-fit: contain;
+      object-fit: cover;
       background: #141820;
     }
 
@@ -390,11 +431,27 @@
       flex-wrap: wrap;
     }
 
+    .customer-meta-left {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
     .customer-name-tag {
       font-size: 16px;
       color: var(--amber);
       font-weight: 700;
     }
+
+    .customer-emotion-tag {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .customer-emotion-tag.ok { color: var(--approve); }
+    .customer-emotion-tag.bad { color: var(--deny); }
 
     .customer-desc {
       font-size: 13px;
@@ -413,6 +470,17 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 4px;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .speech-box.react-approve {
+      background: #ecfdf5;
+      border-color: #15803d;
+    }
+
+    .speech-box.react-deny {
+      background: #fef2f2;
+      border-color: #b91c1c;
     }
 
     .speech-sub {
@@ -548,6 +616,21 @@
       background: rgba(255, 255, 255, 0.3);
     }
 
+    .receipt-barcode {
+      height: 14px;
+      margin-top: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #1e293b 0px, #1e293b 2px,
+        transparent 2px, transparent 4px,
+        #1e293b 4px, #1e293b 7px,
+        transparent 7px, transparent 9px,
+        #1e293b 9px, #1e293b 10px,
+        transparent 10px, transparent 13px
+      );
+      opacity: 0.72;
+    }
+
     .receipt-total {
       margin-top: auto;
       padding-top: 6px;
@@ -557,6 +640,37 @@
       font-size: 15px;
       font-weight: 700;
       flex-shrink: 0;
+    }
+
+    .stage-preview-row {
+      display: grid;
+      grid-template-columns: 96px 1fr;
+      gap: 12px;
+      align-items: center;
+      background: #12161e;
+      border: 2px solid var(--border-line);
+      padding: 10px;
+    }
+
+    .stage-preview-thumb {
+      width: 96px;
+      height: 96px;
+      border: 2px solid var(--border-dark);
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .stage-preview-info {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13px;
+      color: var(--text-sub);
+    }
+
+    .stage-preview-info strong {
+      color: var(--amber);
+      font-size: 15px;
     }
 
     /* === 4. 하단 판정 바 & 피드백 === */
@@ -837,7 +951,9 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-      .shake-screen {
+      .shake-screen,
+      .customer-asset-slot.react-approve,
+      .customer-asset-slot.react-deny {
         animation: none !important;
       }
     }
@@ -1005,272 +1121,71 @@
       "use strict";
 
       /* =================================================================
-       * 문제별 도트 이미지 생성기 (외부 파일 없이 코드 내 base64 SVG 생성)
-       * ================================================================= */
-      function svgToDataUri(svg) {
-        const bytes = new TextEncoder().encode(svg);
-        let bin = "";
-        for (let i = 0; i < bytes.length; i++) {
-          bin += String.fromCharCode(bytes[i]);
-        }
-        return "data:image/svg+xml;base64," + btoa(bin);
-      }
-
-      function makeGuestImg(opt) {
-        const bg = opt.bg || "#121824";
-        const skin = opt.skin || "#f3cfb3";
-        const shade = opt.shade || "#d8aa86";
-        const hairCol = opt.hairCol || "#1d222b";
-        const outfit = opt.outfit || "#334155";
-        const r = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-        const p = [];
-
-        // 심야 편의점 배경 (밤 창문 + 냉장고 실루엣)
-        p.push(r(0, 0, 32, 28, bg));
-        p.push(r(1, 2, 11, 13, "#090d16"));
-        p.push(r(3, 4, 1, 1, "#94a3b8"), r(8, 6, 1, 1, "#cbd5e1"));
-        p.push(r(20, 2, 11, 18, "#1b2434"));
-        p.push(r(21, 5, 2, 4, "#22c55e"), r(24, 5, 2, 4, "#38bdf8"), r(27, 5, 2, 4, "#f59e0b"));
-        p.push(r(21, 11, 2, 4, "#eab308"), r(24, 11, 2, 4, "#ef4444"), r(27, 11, 2, 4, "#a855f7"));
-
-        // 몸통 & 의상
-        p.push(r(7, 19, 14, 7, outfit));
-        p.push(r(6, 21, 16, 5, outfit));
-        if (opt.collar === "shirt") {
-          p.push(r(12, 19, 4, 3, "#f8fafc"));
-          if (opt.tie) p.push(r(13, 20, 2, 5, opt.tie));
-        } else {
-          p.push(r(12, 19, 4, 2, "#e2e8f0"));
-        }
-
-        // 목 & 얼굴
-        p.push(r(12, 17, 4, 2, shade));
-        p.push(r(9, 7, 10, 10, skin));
-        p.push(r(10, 17, 8, 1, shade));
-        p.push(r(8, 11, 1, 3, shade), r(19, 11, 1, 3, shade));
-
-        // 헤어스타일
-        if (opt.hair === "short") {
-          p.push(r(9, 5, 10, 3, hairCol), r(8, 7, 2, 4, hairCol), r(18, 7, 2, 4, hairCol));
-        } else if (opt.hair === "bangs") {
-          p.push(r(9, 5, 10, 4, hairCol), r(8, 7, 2, 4, hairCol), r(18, 7, 2, 4, hairCol), r(11, 8, 6, 1, hairCol));
-        } else if (opt.hair === "spiky") {
-          p.push(r(9, 5, 10, 3, hairCol), r(10, 3, 2, 2, hairCol), r(13, 2, 2, 3, hairCol), r(16, 3, 2, 2, hairCol));
-        } else if (opt.hair === "bob") {
-          p.push(r(8, 5, 12, 3, hairCol), r(7, 7, 2, 9, hairCol), r(19, 7, 2, 9, hairCol));
-        } else if (opt.hair === "long") {
-          p.push(r(8, 5, 12, 3, hairCol), r(7, 7, 2, 13, hairCol), r(19, 7, 2, 13, hairCol));
-        } else if (opt.hair === "ponytail") {
-          p.push(r(8, 5, 12, 3, hairCol), r(19, 7, 3, 7, hairCol), r(8, 7, 2, 4, hairCol));
-        } else if (opt.hair === "parted") {
-          p.push(r(9, 5, 10, 3, hairCol), r(8, 7, 2, 4, hairCol), r(18, 7, 2, 4, hairCol), r(13, 5, 1, 2, skin));
-        }
-
-        // 눈 & 눈밑 다크서클
-        p.push(r(10, 9, 3, 1, "#111827"), r(15, 9, 3, 1, "#111827"));
-        p.push(r(11, 11, 2, 2, "#111827"), r(15, 11, 2, 2, "#111827"));
-        p.push(r(11, 11, 1, 1, "#ffffff"), r(15, 11, 1, 1, "#ffffff"));
-        if (opt.tired) {
-          p.push(r(11, 13, 2, 1, "#94a3b8"), r(15, 13, 2, 1, "#94a3b8"));
-        }
-
-        // 안경 / 선글라스
-        if (opt.glasses === "round") {
-          p.push(`<rect x="10" y="10" width="4" height="4" fill="none" stroke="#1e293b" stroke-width="0.9"/>`);
-          p.push(`<rect x="14" y="10" width="4" height="4" fill="none" stroke="#1e293b" stroke-width="0.9"/>`);
-        } else if (opt.glasses === "sunglasses") {
-          p.push(r(10, 10, 4, 3, "#090b0f"), r(14, 10, 4, 3, "#090b0f"), r(11, 11, 1, 1, "#64748b"));
-        }
-
-        // 모자
-        if (opt.hat === "cap") {
-          p.push(r(8, 4, 12, 3, "#dc2626"), r(8, 6, 15, 1, "#991b1b"));
-        } else if (opt.hat === "beanie") {
-          p.push(r(8, 3, 12, 4, "#eab308"), r(9, 6, 10, 1, "#b45309"));
-        }
-
-        // 입 & 진땀
-        p.push(r(12, 15, 4, 1, opt.smile ? "#b91c1c" : "#7c2d12"));
-        if (opt.sweat) p.push(r(17, 8, 1, 2, "#38bdf8"));
-
-        // 카운터 & 소품
-        p.push(r(0, 25, 32, 3, "#2b3340"));
-        if (opt.prop === "soju_kimbap") {
-          p.push(r(23, 20, 2, 5, "#16a34a"), r(23, 18, 2, 2, "#4ade80")); // 소주
-          p.push(r(27, 22, 3, 3, "#1f2937"), r(28, 21, 1, 1, "#f8fafc")); // 삼각김밥
-        } else if (opt.prop === "cigarette") {
-          p.push(r(24, 20, 4, 5, "#dc2626"), r(24, 20, 4, 2, "#f8fafc"));
-        } else if (opt.prop === "ramen_milk") {
-          p.push(r(22, 21, 4, 4, "#dc2626"), r(22, 20, 4, 1, "#fef08a")); // 신라면
-          p.push(r(27, 21, 3, 4, "#facc15"), r(28, 20, 1, 1, "#fef9c3")); // 바나나우유
-        } else if (opt.prop === "beer_empty") {
-          p.push(r(22, 21, 3, 4, "#2563eb"), r(26, 21, 3, 4, "#2563eb")); // 맥주 2캔
-        } else if (opt.prop === "highball_wallet") {
-          p.push(r(22, 20, 3, 5, "#facc15")); // 하이볼
-          p.push(r(26, 22, 4, 3, "#78350f")); // 낡은 지갑
-        } else if (opt.prop === "choco_cola") {
-          p.push(r(22, 21, 4, 4, "#7c2d12"), r(27, 20, 3, 5, "#b91c1c"));
-        } else if (opt.prop === "soju_tobacco") {
-          p.push(r(22, 20, 2, 5, "#16a34a"), r(26, 21, 4, 4, "#38bdf8"));
-        } else if (opt.prop === "two_kimbap") {
-          p.push(r(22, 22, 3, 3, "#111827"), r(26, 22, 3, 3, "#111827"));
-        } else if (opt.prop === "drink_spicy") {
-          p.push(r(22, 20, 3, 5, "#0284c7"), r(26, 21, 4, 4, "#dc2626"));
-        } else if (opt.prop === "cash_ramen") {
-          p.push(r(3, 19, 5, 3, "#22c55e"), r(4, 20, 3, 1, "#bbf7d0")); // 손에 든 만원 지폐
-          p.push(r(23, 21, 4, 4, "#dc2626"), r(27, 21, 3, 4, "#facc15"));
-        } else if (opt.prop === "phone_kimbap") {
-          p.push(r(3, 17, 3, 5, "#0f172a"), r(4, 18, 1, 3, "#38bdf8")); // 스마트폰
-          p.push(r(23, 22, 3, 3, "#111827"), r(27, 20, 3, 5, "#0284c7"));
-        } else if (opt.prop === "bento_cola") {
-          p.push(r(21, 22, 5, 3, "#18181b"), r(22, 22, 3, 1, "#ef4444")); // 도시락
-          p.push(r(27, 20, 3, 5, "#b91c1c")); // 콜라
-        }
-
-        return svgToDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 28" shape-rendering="crispEdges">${p.join("")}</svg>`);
-      }
-
-      function makeIdPhotoImg(opt) {
-        const bg = opt.aged ? "#c5bda4" : "#9db1c4";
-        const skin = opt.skin || "#f3cfb3";
-        const shade = opt.shade || "#d8aa86";
-        const hairCol = opt.hairCol || "#1d222b";
-        const outfit = opt.outfit || "#334155";
-        const r = (x, y, w, h, f) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
-        const p = [
-          r(0, 0, 20, 24, bg),
-          r(3, 17, 14, 7, outfit),
-          r(8, 17, 4, 2, "#f1f5f9"),
-          r(8, 15, 4, 2, shade),
-          r(5, 5, 10, 10, skin),
-          r(6, 15, 8, 1, shade)
-        ];
-        if (opt.hair === "short" || opt.hair === "parted" || opt.hair === "bangs") {
-          p.push(r(5, 3, 10, 3, hairCol), r(4, 5, 2, 4, hairCol), r(14, 5, 2, 4, hairCol));
-        } else if (opt.hair === "spiky") {
-          p.push(r(5, 3, 10, 3, hairCol), r(6, 2, 2, 1, hairCol), r(9, 1, 2, 2, hairCol), r(12, 2, 2, 1, hairCol));
-        } else if (opt.hair === "bob") {
-          p.push(r(4, 3, 12, 3, hairCol), r(3, 5, 2, 9, hairCol), r(15, 5, 2, 9, hairCol));
-        } else if (opt.hair === "long" || opt.hair === "ponytail") {
-          p.push(r(4, 3, 12, 3, hairCol), r(3, 5, 2, 12, hairCol), r(15, 5, 2, 12, hairCol));
-        }
-        p.push(r(7, 9, 2, 2, "#111827"), r(11, 9, 2, 2, "#111827"));
-        if (opt.glasses === "round") {
-          p.push(`<rect x="6" y="8" width="4" height="4" fill="none" stroke="#1e293b" stroke-width="0.9"/>`);
-          p.push(`<rect x="10" y="8" width="4" height="4" fill="none" stroke="#1e293b" stroke-width="0.9"/>`);
-        }
-        p.push(r(8, 13, 4, 1, "#7c2d12"));
-        return svgToDataUri(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 24" shape-rendering="crispEdges">${p.join("")}</svg>`);
-      }
-
-      function makeCouponImg(title, badge, color, expiredLook = false) {
-        const bg = expiredLook ? "#c7bca5" : color;
-        const border = expiredLook ? "#6b7280" : "#181c22";
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 64" shape-rendering="crispEdges">
-          <rect width="220" height="64" fill="${bg}"/>
-          <rect x="4" y="4" width="212" height="56" fill="none" stroke="${border}" stroke-width="3" stroke-dasharray="6 3"/>
-          <rect x="14" y="14" width="60" height="36" fill="#181c22"/>
-          <text x="44" y="37" fill="#fbbf24" font-family="monospace" font-size="14" font-weight="bold" text-anchor="middle">${badge}</text>
-          <text x="86" y="29" fill="#111827" font-family="sans-serif" font-size="15" font-weight="bold">${title}</text>
-          <text x="86" y="48" fill="#374151" font-family="monospace" font-size="12">COUPON · 백야편의점</text>
-        </svg>`;
-        return svgToDataUri(svg);
-      }
-
-      function makeReceiptImg(storeText, payTag, accentColor) {
-        const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 56" shape-rendering="crispEdges">
-          <rect width="220" height="56" fill="#e4dccb"/>
-          <rect x="0" y="0" width="220" height="8" fill="${accentColor}"/>
-          <rect x="12" y="16" width="38" height="28" fill="#181c22"/>
-          <text x="31" y="35" fill="#ffffff" font-family="monospace" font-size="12" font-weight="bold" text-anchor="middle">${payTag}</text>
-          <text x="60" y="29" fill="#111827" font-family="sans-serif" font-size="14" font-weight="bold">${storeText}</text>
-          <rect x="60" y="37" width="4" height="8" fill="#1f2937"/><rect x="67" y="37" width="2" height="8" fill="#1f2937"/>
-          <rect x="72" y="37" width="5" height="8" fill="#1f2937"/><rect x="80" y="37" width="2" height="8" fill="#1f2937"/>
-          <rect x="85" y="37" width="4" height="8" fill="#1f2937"/><rect x="92" y="37" width="3" height="8" fill="#1f2937"/>
-          <rect x="98" y="37" width="6" height="8" fill="#1f2937"/><rect x="108" y="37" width="2" height="8" fill="#1f2937"/>
-          <text x="120" y="45" fill="#4b5563" font-family="monospace" font-size="11">POS-24H</text>
-        </svg>`;
-        return svgToDataUri(svg);
-      }
-
-      /* =================================================================
-       * [상단 설정] ASSETS — 문제별 이미지가 코드 내 base64 SVG로 자동 연결됩니다.
+       * [상단 설정] ASSETS — 생성된 실사 수준 이미지가 단계/게임별로 연결됩니다.
        * 직접 준비한 이미지 경로로 바꾸면 즉시 해당 <img>가 적용되며,
        * 빈 문자열("")로 바꾸면 어두운 카드가 대신 표시됩니다.
        * ================================================================= */
+      const PHOTO_HOODIE = "/src/assets/images/guest_day1_hoodie_1796353287324.jpg";
+      const PHOTO_MINOR = "/src/assets/images/guest_minor_padded_1796353286451.jpg";
+      const PHOTO_WOMAN = "/src/assets/images/guest_day2_woman_1796353287995.jpg";
+      const PHOTO_WORKER = "/src/assets/images/guest_day3_worker_1796353289213.jpg";
+      const PHOTO_REACT_APPROVE = "/src/assets/images/reaction_approve_happy_1796353288881.jpg";
+      const PHOTO_REACT_DENY = "/src/assets/images/reaction_deny_angry_1796353289218.jpg";
+
       const ASSETS = {
-        customer: "",
-        customerAdult: "",
-        customerMinor: "",
-        idPhoto: "",
+        customer: PHOTO_HOODIE,
+        customerAdult: PHOTO_HOODIE,
+        customerMinor: PHOTO_MINOR,
+        idPhoto: PHOTO_HOODIE,
         couponImage: "",
         receiptImage: "",
+        stages: {
+          1: PHOTO_HOODIE,
+          2: PHOTO_WOMAN,
+          3: PHOTO_WORKER
+        },
+        reactions: {
+          approve: PHOTO_REACT_APPROVE,
+          deny: PHOTO_REACT_DENY
+        },
         guests: {
-          q1: makeGuestImg({ hair: "short", hairCol: "#1d222b", outfit: "#1e3a8a", prop: "soju_kimbap", smile: true }),
-          q2: makeGuestImg({ hair: "bangs", hairCol: "#111827", outfit: "#1f2937", collar: "shirt", tie: "#dc2626", sweat: true, prop: "cigarette" }),
-          q3: makeGuestImg({ hair: "bob", hairCol: "#6b4423", outfit: "#b45309", glasses: "round", smile: true, prop: "ramen_milk" }),
-          q4: makeGuestImg({ hair: "short", hairCol: "#3f2e21", outfit: "#3f6212", hat: "cap", sweat: true, prop: "beer_empty" }),
-          q5: makeGuestImg({ hair: "parted", hairCol: "#1f2937", outfit: "#1d4ed8", collar: "shirt", tired: true, prop: "highball_wallet" }),
-          q6: makeGuestImg({ hair: "ponytail", hairCol: "#18181b", outfit: "#881337", smile: true, prop: "choco_cola" }),
-          q7: makeGuestImg({ hair: "spiky", hairCol: "#111827", outfit: "#18181b", glasses: "sunglasses", prop: "soju_tobacco" }),
-          q8: makeGuestImg({ hair: "bob", hairCol: "#6b4423", outfit: "#475569", hat: "beanie", prop: "two_kimbap" }),
-          q9: makeGuestImg({ hair: "parted", hairCol: "#a16207", outfit: "#0284c7", prop: "drink_spicy" }),
-          q10: makeGuestImg({ hair: "long", hairCol: "#18181b", outfit: "#15803d", prop: "cash_ramen" }),
-          q11: makeGuestImg({ hair: "short", hairCol: "#57534e", outfit: "#64748b", tired: true, prop: "phone_kimbap" }),
-          q12: makeGuestImg({ hair: "parted", hairCol: "#111827", outfit: "#334155", collar: "shirt", tie: "#3b82f6", tired: true, prop: "bento_cola" }),
-          q13: makeGuestImg({ hair: "bob", hairCol: "#6b4423", outfit: "#7e22ce", hat: "beanie", sweat: true, prop: "soju_kimbap" }),
-          q14: makeGuestImg({ hair: "short", hairCol: "#1f2937", outfit: "#0f766e", sweat: true, prop: "beer_empty" }),
-          q15: makeGuestImg({ hair: "long", hairCol: "#3f2e21", outfit: "#be185d", glasses: "round", smile: true, prop: "ramen_milk" }),
-          q16: makeGuestImg({ hair: "short", hairCol: "#111827", outfit: "#475569", prop: "ramen_milk" }),
-          q17: makeGuestImg({ hair: "ponytail", hairCol: "#6b4423", outfit: "#b45309", tired: true, prop: "choco_cola" }),
-          q18: makeGuestImg({ hair: "parted", hairCol: "#1d222b", outfit: "#1e3a8a", collar: "shirt", smile: true, prop: "bento_cola" })
+          q1: PHOTO_HOODIE,
+          q2: PHOTO_MINOR,
+          q3: PHOTO_WOMAN,
+          q4: PHOTO_MINOR,
+          q5: PHOTO_WORKER,
+          q6: PHOTO_WOMAN,
+          q7: PHOTO_HOODIE,
+          q8: PHOTO_WOMAN,
+          q9: PHOTO_HOODIE,
+          q10: PHOTO_WOMAN,
+          q11: PHOTO_HOODIE,
+          q12: PHOTO_WORKER,
+          q13: PHOTO_WOMAN,
+          q14: PHOTO_HOODIE,
+          q15: PHOTO_WOMAN,
+          q16: PHOTO_WORKER,
+          q17: PHOTO_WOMAN,
+          q18: PHOTO_WORKER
         },
         idPhotos: {
-          q1: makeIdPhotoImg({ hair: "short", hairCol: "#1d222b", outfit: "#1e3a8a" }),
-          q2: makeIdPhotoImg({ hair: "bangs", hairCol: "#111827", outfit: "#1f2937" }),
-          q3: makeIdPhotoImg({ hair: "bob", hairCol: "#6b4423", outfit: "#b45309", glasses: "round" }),
-          q5: makeIdPhotoImg({ hair: "parted", hairCol: "#1f2937", outfit: "#1d4ed8", aged: true }),
-          q6: makeIdPhotoImg({ hair: "ponytail", hairCol: "#18181b", outfit: "#881337" }),
-          q7: makeIdPhotoImg({ hair: "spiky", hairCol: "#111827", outfit: "#18181b" }),
-          q8: makeIdPhotoImg({ hair: "bob", hairCol: "#6b4423", outfit: "#475569" }),
-          q9: makeIdPhotoImg({ hair: "parted", hairCol: "#a16207", outfit: "#0284c7" }),
-          q10: makeIdPhotoImg({ hair: "long", hairCol: "#18181b", outfit: "#15803d" }),
-          q11: makeIdPhotoImg({ hair: "short", hairCol: "#57534e", outfit: "#64748b" }),
-          q12: makeIdPhotoImg({ hair: "parted", hairCol: "#111827", outfit: "#334155" }),
-          q13: makeIdPhotoImg({ hair: "spiky", hairCol: "#111827", outfit: "#1e293b" }),
-          q14: makeIdPhotoImg({ hair: "short", hairCol: "#1f2937", outfit: "#0f766e" }),
-          q15: makeIdPhotoImg({ hair: "long", hairCol: "#3f2e21", outfit: "#be185d", glasses: "round" }),
-          q16: makeIdPhotoImg({ hair: "short", hairCol: "#111827", outfit: "#475569" }),
-          q17: makeIdPhotoImg({ hair: "ponytail", hairCol: "#6b4423", outfit: "#b45309" }),
-          q18: makeIdPhotoImg({ hair: "parted", hairCol: "#1d222b", outfit: "#1e3a8a" })
-        },
-        coupons: {
-          q3: makeCouponImg("야식 500원 할인", "500원", "#fde68a", false),
-          q6: makeCouponImg("11월 야간 할인", "1,000원", "#f5d0fe", true),
-          q7: makeCouponImg("간식 전용 (술·담배X)", "1,000원", "#fed7aa", false),
-          q8: makeCouponImg("5,000원 이상 야식", "1,000원", "#bbf7d0", false),
-          q9: makeCouponImg("강남역점 전용 쿠폰", "700원", "#bfdbfe", false),
-          q12: makeCouponImg("야근 응원 할인", "1,000원", "#fde047", false)
-        },
-        receipts: {
-          q1: makeReceiptImg("신림2호점 · 주류/간편식", "CARD", "#1e3a8a"),
-          q2: makeReceiptImg("신림2호점 · 담배 계산", "CASH", "#15803d"),
-          q3: makeReceiptImg("신림2호점 · 야식/쿠폰", "CASH", "#b45309"),
-          q4: makeReceiptImg("신림2호점 · 주류 2캔", "CARD", "#1d4ed8"),
-          q5: makeReceiptImg("신림2호점 · 주류 계산", "CARD", "#ca8a04"),
-          q6: makeReceiptImg("신림2호점 · 과자/음료", "CARD", "#9f1239"),
-          q7: makeReceiptImg("신림2호점 · 주류/담배", "CARD", "#b91c1c"),
-          q8: makeReceiptImg("신림2호점 · 삼각김밥×2", "CASH", "#475569"),
-          q9: makeReceiptImg("신림2호점 · 음료/라면", "CARD", "#0369a1"),
-          q10: makeReceiptImg("신림2호점 · 카드결제건", "CARD", "#15803d"),
-          q11: makeReceiptImg("신림2호점 · 합계 확인", "CALC", "#b91c1c"),
-          q12: makeReceiptImg("신림2호점 · 야근 정산", "CARD", "#334155"),
-          q13: makeReceiptImg("신림2호점 · 주류/김밥", "CARD", "#7e22ce"),
-          q14: makeReceiptImg("신림2호점 · 맥주 계산", "CARD", "#0f766e"),
-          q15: makeReceiptImg("신림2호점 · 간편식/우유", "CASH", "#be185d"),
-          q16: makeReceiptImg("홍대입구점 · 환불 요청", "REFUND", "#dc2626"),
-          q17: makeReceiptImg("신림2호점 · 11월 영수증", "REFUND", "#b45309"),
-          q18: makeReceiptImg("신림2호점 · 어제 영수증", "REFUND", "#15803d")
+          q1: PHOTO_HOODIE,
+          q2: PHOTO_MINOR,
+          q3: PHOTO_WOMAN,
+          q5: PHOTO_WORKER,
+          q6: PHOTO_WOMAN,
+          q7: PHOTO_HOODIE,
+          q8: PHOTO_WOMAN,
+          q9: PHOTO_HOODIE,
+          q10: PHOTO_WOMAN,
+          q11: PHOTO_HOODIE,
+          q12: PHOTO_WORKER,
+          q13: PHOTO_HOODIE,
+          q14: PHOTO_HOODIE,
+          q15: PHOTO_WOMAN,
+          q16: PHOTO_WORKER,
+          q17: PHOTO_WOMAN,
+          q18: PHOTO_WORKER
         }
       };
 
@@ -1305,7 +1220,7 @@
           id: "q1",
           minDay: 1,
           assetKey: "customerAdult",
-          appearance: "후드티를 입은 20대 후반 손님",
+          appearance: "남색 후드티를 입은 20대 후반 손님",
           dialogue: "\"참이슬 1병이랑 참치마요 삼각김밥 카드 결제할게요.\"",
           claimLeft: "요청: 구매 계산 (카드)",
           claimRight: "성인 확인 필요",
@@ -1322,12 +1237,14 @@
             payMethod: "신용카드"
           },
           isValid: true,
-          reason: "1998년생 유효 신분증과 영수증 품목·결제수단(신용카드)이 모두 일치합니다."
+          reason: "1998년생 유효 신분증과 영수증 품목·결제수단(신용카드)이 모두 일치합니다.",
+          approveReaction: "\"확인 고맙습니다! 오늘도 야간 근무 수고하세요~\"",
+          denyReaction: "\"아니 성인 신분증도 멀쩡한데 왜 거절하시는 거예요?!\""
         },
         {
           id: "q2",
           assetKey: "customerMinor",
-          appearance: "교복 위에 패딩을 걸친 앳된 손님",
+          appearance: "검은 패딩 안에 교복 셔츠를 입은 앳된 손님",
           dialogue: "\"말보로 레드 한 갑 현금으로 주세요. 성인 맞아요!\"",
           claimLeft: "요청: 담배 구매 (현금)",
           claimRight: "신분증 제출",
@@ -1341,12 +1258,14 @@
             payMethod: "현금"
           },
           isValid: false,
-          reason: "신분증 생년월일이 2009년생(미성년자)이므로 담배 판매를 거절해야 합니다."
+          reason: "신분증 생년월일이 2009년생(미성년자)이므로 담배 판매를 거절해야 합니다.",
+          approveReaction: "\"휴, 진짜 주시네! 감사합니다, 안녕히 계세요~\"",
+          denyReaction: "\"아, 한 번만 봐주시지! 알바생이 진짜 깐깐하네!\""
         },
         {
           id: "q3",
           assetKey: "customerAdult",
-          appearance: "야식 사러 온 자취생 손님",
+          appearance: "동그란 안경에 머스타드 가디건을 입은 야식 손님",
           dialogue: "\"신라면이랑 바나나우유에 이 500원 할인 쿠폰 써서 현금 계산할게요.\"",
           claimLeft: "요청: 구매 + 쿠폰 사용 (현금)",
           claimRight: "신분증·쿠폰 제출",
@@ -1370,12 +1289,14 @@
             payMethod: "현금"
           },
           isValid: true,
-          reason: "합계 3,100원으로 3,000원 이상 조건을 충족하고 기한·품목 모두 정상입니다."
+          reason: "합계 3,100원으로 3,000원 이상 조건을 충족하고 기한·품목 모두 정상입니다.",
+          approveReaction: "\"야식 할인까지 딱 됐네요! 정말 감사합니다~\"",
+          denyReaction: "\"어? 조건 다 맞는데 왜 거절하세요? 다시 확인해 주세요!\""
         },
         {
           id: "q4",
           assetKey: "customerMinor",
-          appearance: "주머니를 뒤적거리는 손님",
+          appearance: "검은 패딩 주머니를 뒤적거리는 앳된 손님",
           dialogue: "\"지갑을 안 가져왔는데 카스 맥주 2캔만 그냥 주시면 안 될까요?\"",
           claimLeft: "요청: 주류 구매 (카드)",
           claimRight: "신분증 미제시",
@@ -1389,12 +1310,14 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "주류 구매 시 신분증을 제시하지 않았으므로 판매를 거절해야 합니다."
+          reason: "주류 구매 시 신분증을 제시하지 않았으므로 판매를 거절해야 합니다.",
+          approveReaction: "\"오예, 융통성 최고네요! 잘 마실게요~\"",
+          denyReaction: "\"치사하게 신분증 없다고 진짜 안 파시네... 에이!\""
         },
         {
           id: "q5",
           assetKey: "customerAdult",
-          appearance: "만료된 지갑을 꺼낸 손님",
+          appearance: "코트 주머니에서 만료된 신분증을 꺼낸 피곤한 직장인",
           dialogue: "\"레몬 하이볼 하나 카드로 계산해 주세요.\"",
           claimLeft: "요청: 주류 구매 (카드)",
           claimRight: "신분증 제출",
@@ -1408,12 +1331,14 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "신분증 유효기간(2024.09.10)이 기준일(2026.12.03)보다 지나 만료되었습니다."
+          reason: "신분증 유효기간(2024.09.10)이 기준일(2026.12.03)보다 지나 만료되었습니다.",
+          approveReaction: "\"고마워요, 야근 끝나고 한 캔 간절했어요~\"",
+          denyReaction: "\"재발급 깜빡한 걸로 판매 거절까지 해요? 너무하네!\""
         },
         {
           id: "q6",
           assetKey: "customerAdult",
-          appearance: "쿠폰을 흔들며 들어온 손님",
+          appearance: "안경을 쓰고 쿠폰을 흔들며 들어온 단발 손님",
           dialogue: "\"초코칩이랑 콜라에 1,000원 쿠폰 적용해 주세요! 카드로 낼게요.\"",
           claimLeft: "요청: 구매 + 쿠폰 사용 (카드)",
           claimRight: "쿠폰 제출",
@@ -1437,12 +1362,14 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "쿠폰 유효기한(2026.11.30)이 이미 지나 사용할 수 없는 쿠폰입니다."
+          reason: "쿠폰 유효기한(2026.11.30)이 이미 지나 사용할 수 없는 쿠폰입니다.",
+          approveReaction: "\"기한 지난 줄 몰랐는데 그냥 해주시네요! 감사해요~\"",
+          denyReaction: "\"아, 며칠 차이로 기한 지났다고 안 된다고요?! 짜증나네!\""
         },
         {
           id: "q7",
           assetKey: "customerAdult",
-          appearance: "급하게 계산을 재촉하는 손님",
+          appearance: "남색 후드티 차림으로 급하게 계산을 재촉하는 손님",
           dialogue: "\"참이슬 1병이랑 에쎄 담배 사는데 이 1,000원 쿠폰 써주세요.\"",
           claimLeft: "요청: 주류·담배 + 쿠폰 (카드)",
           claimRight: "신분증·쿠폰 제출",
@@ -1466,12 +1393,14 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "쿠폰 조건에 '주류·담배 제외'가 명시되어 있어 사용할 수 없습니다."
+          reason: "쿠폰 조건에 '주류·담배 제외'가 명시되어 있어 사용할 수 없습니다.",
+          approveReaction: "\"오! 술·담배도 할인되네, 개이득! 수고하세요~\"",
+          denyReaction: "\"쿠폰 줬으면 그냥 깎아주면 되지 뭘 그리 따져요?!\""
         },
         {
           id: "q8",
           assetKey: "customerMinor",
-          appearance: "삼각김밥 2개만 집어 온 손님",
+          appearance: "가디건 외투 차림으로 삼각김밥 2개만 집어 온 손님",
           dialogue: "\"삼각김밥 2개에 이 1,000원 할인 쿠폰 바로 적용해 주세요.\"",
           claimLeft: "요청: 구매 + 쿠폰 사용 (현금)",
           claimRight: "쿠폰 제출",
@@ -1492,12 +1421,14 @@
             payMethod: "현금"
           },
           isValid: false,
-          reason: "구매 합계가 2,600원으로 쿠폰 최소 금액 조건(5,000원 이상)에 미달합니다."
+          reason: "구매 합계가 2,600원으로 쿠폰 최소 금액 조건(5,000원 이상)에 미달합니다.",
+          approveReaction: "\"금액 모자랐는데 받아주셔서 감사해요!\"",
+          denyReaction: "\"아니 5천원 안 된다고 쿠폰을 못 쓰게 하네, 참 나!\""
         },
         {
           id: "q9",
           assetKey: "customerAdult",
-          appearance: "다른 동네에서 놀다 온 손님",
+          appearance: "후드티 차림으로 다른 동네에서 놀다 온 손님",
           dialogue: "\"포카리스웨트랑 불닭볶음면에 이 지점 쿠폰 써서 카드 결제할게요.\"",
           claimLeft: "요청: 구매 + 쿠폰 (카드)",
           claimRight: "쿠폰 제출",
@@ -1521,12 +1452,14 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "제출한 쿠폰은 '강남역점 전용'으로 신림2호점에서는 사용할 수 없습니다."
+          reason: "제출한 쿠폰은 '강남역점 전용'으로 신림2호점에서는 사용할 수 없습니다.",
+          approveReaction: "\"같은 백야편의점이라 역시 되네요! 감사합니다~\"",
+          denyReaction: "\"같은 편의점인데 지점 다르다고 안 되는 게 어딨어요?!\""
         },
         {
           id: "q10",
           assetKey: "customerAdult",
-          appearance: "지폐를 꺼내려다 마는 손님",
+          appearance: "지폐를 꺼내려다 마는 안경 쓴 손님",
           dialogue: "\"신라면 큰사발이랑 바나나우유 현금으로 결제할게요!\"",
           claimLeft: "요청: 구매 계산 (현금)",
           claimRight: "영수증 대조 필요",
@@ -1543,12 +1476,14 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "손님은 현금 결제를 말했으나 계산서 결제수단은 신용카드로 찍혀 있습니다."
+          reason: "손님은 현금 결제를 말했으나 계산서 결제수단은 신용카드로 찍혀 있습니다.",
+          approveReaction: "\"그냥 처리해 주셨네~ 잘 먹겠습니다!\"",
+          denyReaction: "\"현금 내는데 영수증이 왜 카드예요? 아, 귀찮게 됐네!\""
         },
         {
           id: "q11",
           assetKey: "customerAdult",
-          appearance: "계산서를 유심히 안 보는 손님",
+          appearance: "계산서를 유심히 안 보는 후드티 차림 손님",
           dialogue: "\"참치마요 삼각김밥이랑 포카리스웨트 카드로 찍어주세요.\"",
           claimLeft: "요청: 구매 계산 (카드)",
           claimRight: "영수증 금액 확인",
@@ -1565,12 +1500,14 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "품목 합계는 3,700원인데 영수증 합계 금액이 5,700원으로 잘못 계산되었습니다."
+          reason: "품목 합계는 3,700원인데 영수증 합계 금액이 5,700원으로 잘못 계산되었습니다.",
+          approveReaction: "\"감사합니다! 영수증은 괜찮아요~\"",
+          denyReaction: "\"아, 금액이 잘못 찍혔다고요? 다시 찍어야 하잖아요!\""
         },
         {
           id: "q12",
           assetKey: "customerAdult",
-          appearance: "퇴근길에 들른 야근 직장인",
+          appearance: "퇴근길에 들른 넥타이 차림 야근 직장인",
           dialogue: "\"도시락이랑 콜라 합쳐서 6,700원 맞죠? 신림점 쿠폰 써서 카드 결제할게요.\"",
           claimLeft: "요청: 구매 + 쿠폰 (카드)",
           claimRight: "서류 모두 정상",
@@ -1594,13 +1531,15 @@
             payMethod: "신용카드"
           },
           isValid: true,
-          reason: "신분증 유효, 쿠폰 조건(5,000원 이상·신림2호점·기한 내)·영수증이 모두 정상입니다."
+          reason: "신분증 유효, 쿠폰 조건(5,000원 이상·신림2호점·기한 내)·영수증이 모두 정상입니다.",
+          approveReaction: "\"친절하게 확인해 주셔서 감사합니다! 오늘 야근 끝!\"",
+          denyReaction: "\"서류 다 맞는데 왜 안 되죠?! 퇴근길에 진짜 피곤하네!\""
         },
         {
           id: "q13",
           minDay: 2,
           assetKey: "customerAdult",
-          appearance: "노란 비니와 보라색 점퍼를 입은 갈색 단발 손님",
+          appearance: "동그란 안경에 갈색 단발 머리를 한 손님",
           dialogue: "\"참이슬 1병이랑 삼각김밥 카드 결제할게요. 신분증 여기요!\"",
           claimLeft: "요청: 주류 구매 (카드)",
           claimRight: "신분증 사진 대조",
@@ -1617,13 +1556,15 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "실물 손님(갈색 단발)과 신분증 사진(검은 뾰족머리)의 인물이 다릅니다."
+          reason: "실물 손님(안경 쓴 갈색 단발 여성)과 신분증 사진(후드티 남성)의 인물이 다릅니다.",
+          approveReaction: "\"휴, 안 들켰다! 감사합니다~\"",
+          denyReaction: "\"아, 친구 거 잠깐 들고 나온 건데 진짜 눈썰미 좋네!\""
         },
         {
           id: "q14",
           minDay: 2,
           assetKey: "customerAdult",
-          appearance: "초록 점퍼를 입고 안절부절못하는 손님",
+          appearance: "남색 후드티를 입고 안절부절못하는 손님",
           dialogue: "\"안녕하세요 박철수인데요, 카스 맥주 2캔 카드로 계산해 주세요.\"",
           claimLeft: "본인 주장: 박철수 (카드)",
           claimRight: "신분증 성명 확인",
@@ -1637,13 +1578,15 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "손님은 본인 이름을 '박철수'라고 했으나 신분증 성명은 '김태호'입니다."
+          reason: "손님은 본인 이름을 '박철수'라고 했으나 신분증 성명은 '김태호'입니다.",
+          approveReaction: "\"이름 달라도 그냥 넘어가 주시네! 감사합니다~\"",
+          denyReaction: "\"아 맞다... 내 이름이 김태호였나? 아 왜 안 팔아요!\""
         },
         {
           id: "q15",
           minDay: 2,
           assetKey: "customerAdult",
-          appearance: "동그란 안경에 분홍 외투를 입은 단골 손님",
+          appearance: "동그란 안경에 머스타드 가디건을 입은 단골 손님",
           dialogue: "\"김보라입니다. 신라면 큰사발이랑 바나나우유 현금으로 결제할게요!\"",
           claimLeft: "본인 확인: 김보라 (현금)",
           claimRight: "사진·성명·영수증 일치",
@@ -1660,13 +1603,15 @@
             payMethod: "현금"
           },
           isValid: true,
-          reason: "손님 외모·성명(김보라)과 신분증·영수증 내역이 모두 일치합니다."
+          reason: "손님 외모·성명(김보라)과 신분증·영수증 내역이 모두 일치합니다.",
+          approveReaction: "\"항상 빠른 계산 고맙습니다! 밤새 고생 많으세요~\"",
+          denyReaction: "\"저 단골인데 왜 거절하세요?! 이름도 사진도 딱 맞잖아요!\""
         },
         {
           id: "q16",
           minDay: 3,
           assetKey: "customerAdult",
-          appearance: "회색 점퍼를 입고 영수증을 내미는 손님",
+          appearance: "어두운 코트를 입고 영수증을 들고 서 있는 직장인",
           dialogue: "\"어제 샀던 신라면이랑 바나나우유 안 뜯었는데 환불해 주세요.\"",
           claimLeft: "요청: 상품 환불 (영수증 지참)",
           claimRight: "매장명 확인 필요",
@@ -1683,13 +1628,15 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "타 지점(홍대입구점) 영수증은 신림2호점에서 환불할 수 없습니다."
+          reason: "타 지점(홍대입구점) 영수증은 신림2호점에서 환불할 수 없습니다.",
+          approveReaction: "\"타 지점 건데도 환불해 주시네! 감사합니다~\"",
+          denyReaction: "\"어차피 같은 브랜드인데 홍대점 영수증 좀 받아주면 안 돼요?!\""
         },
         {
           id: "q17",
           minDay: 3,
           assetKey: "customerAdult",
-          appearance: "오래된 영수증을 내민 피곤한 손님",
+          appearance: "오래된 영수증을 내민 갈색 단발 손님",
           dialogue: "\"예전에 여기서 샀던 초코칩이랑 콜라 환불 좀 부탁드려요.\"",
           claimLeft: "요청: 상품 환불 (영수증 지참)",
           claimRight: "구매 날짜 확인 필요",
@@ -1706,13 +1653,15 @@
             payMethod: "신용카드"
           },
           isValid: false,
-          reason: "구매일(2026.11.15)로부터 7일이 지나 환불 기한이 만료되었습니다."
+          reason: "구매일(2026.11.15)로부터 7일이 지나 환불 기한이 만료되었습니다.",
+          approveReaction: "\"오래된 영수증인데도 처리해 주셔서 감사해요~\"",
+          denyReaction: "\"며칠 더 지났다고 환불이 안 된다니, 진짜 너무하네요!\""
         },
         {
           id: "q18",
           minDay: 3,
           assetKey: "customerAdult",
-          appearance: "어제 영수증과 미개봉 도시락을 가져온 직장인",
+          appearance: "어제 영수증과 미개봉 도시락을 가져온 넥타이 차림 직장인",
           dialogue: "\"서준호입니다. 어제 신림2호점에서 산 도시락 미개봉인데 환불 가능할까요?\"",
           claimLeft: "요청: 미개봉 상품 환불",
           claimRight: "7일 이내 · 본 지점 정상",
@@ -1729,7 +1678,9 @@
             payMethod: "신용카드"
           },
           isValid: true,
-          reason: "신림2호점 · 7일 이내(2026.12.02) · 신분증 일치로 정상 환불 대상입니다."
+          reason: "신림2호점 · 7일 이내(2026.12.02) · 신분증 일치로 정상 환불 대상입니다.",
+          approveReaction: "\"깔끔하게 환불 처리해 주셔서 감사합니다! 수고하세요~\"",
+          denyReaction: "\"어제 산 미개봉 제품에 본점 영수증인데 왜 환불을 안 해주세요?!\""
         }
       ];
 
@@ -1773,7 +1724,9 @@
         guestTimerFill: document.getElementById("guestTimerFill"),
         customerAssetSlot: document.getElementById("customerAssetSlot"),
         customerTag: document.getElementById("customerTag"),
+        customerEmotionTag: document.getElementById("customerEmotionTag"),
         customerAppearance: document.getElementById("customerAppearance"),
+        speechBox: document.getElementById("speechBox"),
         dialogueMain: document.getElementById("dialogueMain"),
         dialogueClaimLeft: document.getElementById("dialogueClaimLeft"),
         dialogueClaimRight: document.getElementById("dialogueClaimRight"),
@@ -1815,7 +1768,7 @@
       }
 
       /* === ③ ASSETS 이미지 렌더링 헬퍼 (경로가 없으면 어두운 카드 표시) === */
-      function renderAssetHTML(src, title, subtitle) {
+      function renderAssetHTML(src, title, subtitle, overlayHTML = "") {
         const cleanSrc = typeof src === "string" ? src.trim() : "";
         const safeTitle = escapeHtml(title);
         const safeSub = escapeHtml(subtitle);
@@ -1828,13 +1781,14 @@
         `;
 
         if (!cleanSrc) {
-          return darkCard;
+          return darkCard + overlayHTML;
         }
 
         return `
           <img
             src="${escapeHtml(cleanSrc)}"
             alt="${safeTitle}"
+            referrerpolicy="no-referrer"
             class="asset-img"
             onerror="this.style.display='none'; if(this.nextElementSibling) this.nextElementSibling.style.display='flex';"
           />
@@ -1842,6 +1796,7 @@
             <span class="dark-card-title">${safeTitle}</span>
             <span class="dark-card-sub">${safeSub}</span>
           </div>
+          ${overlayHTML}
         `;
       }
 
@@ -2053,11 +2008,13 @@
             <div class="doc-row"><span class="row-key">결제수단</span><span class="row-val">${c.receipt.payMethod}</span></div>
             ${itemRows}
           </div>
+          <div class="receipt-barcode" aria-hidden="true"></div>
         `;
       }
 
       function renderCustomer(c) {
         const guestSrc = (ASSETS.guests && ASSETS.guests[c.id]) || ASSETS[c.assetKey] || ASSETS.customer;
+        el.customerAssetSlot.className = "asset-slot customer-asset-slot";
         el.customerAssetSlot.innerHTML = renderAssetHTML(
           guestSrc,
           `손님 #${state.served + 1}`,
@@ -2065,7 +2022,11 @@
         );
 
         el.customerTag.textContent = `DAY ${state.day} · 손님 #${state.served + 1}`;
+        el.customerEmotionTag.className = "customer-emotion-tag";
+        el.customerEmotionTag.textContent = "· 감정: 대기 / 요청 중";
         el.customerAppearance.textContent = c.appearance;
+
+        el.speechBox.className = "speech-box";
         el.dialogueMain.textContent = c.dialogue;
         el.dialogueClaimLeft.textContent = c.claimLeft;
         el.dialogueClaimRight.textContent = c.claimRight;
@@ -2079,6 +2040,45 @@
         el.receiptStatus.textContent = c.receipt.store;
         el.receiptBodyWrap.innerHTML = buildReceiptInnerHTML(c);
         el.receiptTotal.textContent = money(c.receipt.total);
+      }
+
+      function showCustomerReaction(reactionType, c, isTimeout = false) {
+        const isApprove = reactionType === "approve";
+        const reactSrc = isApprove
+          ? (ASSETS.reactions && ASSETS.reactions.approve)
+          : (ASSETS.reactions && ASSETS.reactions.deny);
+
+        const scrimLabel = isTimeout
+          ? "시간초과 · 짜증"
+          : isApprove
+            ? "승인 · 기쁨/안도"
+            : "거절 · 분노/항의";
+
+        const emotionTagText = isTimeout
+          ? "· 감정 표현: 짜증 / 불만 (시간 초과)"
+          : isApprove
+            ? "· 감정 표현: 기쁨 / 만족 (구매 승인)"
+            : "· 감정 표현: 분노 / 항의 (구매 거절)";
+
+        const reactLine = isTimeout
+          ? "\"손님 세워두고 뭐 하는 거예요? 기다리다 지쳐서 그냥 갈게요!\""
+          : isApprove
+            ? (c.approveReaction || "\"감사합니다! 덕분에 잘 구매했네요~\"")
+            : (c.denyReaction || "\"아니 왜 거절하는 거예요?! 진짜 어이없네!\"");
+
+        el.customerAssetSlot.className = `asset-slot customer-asset-slot ${isApprove ? "react-approve" : "react-deny"}`;
+        el.customerAssetSlot.innerHTML = renderAssetHTML(
+          reactSrc || ((ASSETS.guests && ASSETS.guests[c.id]) || ASSETS.customer),
+          scrimLabel,
+          "감정표현 이미지",
+          `<div class="emotion-scrim ${isApprove ? "ok" : "bad"}">${scrimLabel}</div>`
+        );
+
+        el.customerEmotionTag.className = `customer-emotion-tag ${isApprove ? "ok" : "bad"}`;
+        el.customerEmotionTag.textContent = emotionTagText;
+
+        el.speechBox.className = `speech-box ${isApprove ? "react-approve" : "react-deny"}`;
+        el.dialogueMain.textContent = reactLine;
       }
 
       /* === ② 서류 확대 보기 모달 제어 === */
@@ -2170,10 +2170,12 @@
           state.fines += FINE_PENALTY;
           el.feedbackBox.className = "feedback-box bad";
           el.feedbackBox.textContent = `[시간 초과] 손님 응대 제한 시간(${GUEST_TIME_LIMIT}초) 초과로 벌금 ${money(FINE_PENALTY)} (시급 -${money(WAGE_DOWN)})`;
+          showCustomerReaction("deny", state.current, true);
           triggerEdgeGlow(false);
           sfx.bad();
         } else {
           const isCorrect = approveChoice === state.current.isValid;
+          showCustomerReaction(approveChoice ? "approve" : "deny", state.current, false);
           if (isCorrect) {
             state.correct += 1;
             state.wage += WAGE_UP;
@@ -2198,7 +2200,7 @@
           if (state.phase === "PLAYING") {
             nextCustomer();
           }
-        }, 700);
+        }, 1250);
       }
 
       function stopTimer() {
@@ -2284,6 +2286,8 @@
             ? "A (성실 근무)"
             : "B (주의 필요)";
 
+        const nextStageSrc = !isFinalDay && ASSETS.stages ? ASSETS.stages[state.day + 1] : ASSETS.stages[3];
+
         el.modalBox.innerHTML = `
           <h2 class="modal-title">${isFinalDay ? "3일차 최종 근무 종료 — 종합 정산" : `DAY ${state.day} 야간 근무 정산`}</h2>
           <p class="modal-desc">${SHIFT_SECONDS}초 동안 총 ${state.served}명의 손님을 응대했습니다. (시간 초과 ${state.timeouts}건)</p>
@@ -2300,7 +2304,15 @@
             </div>
           </div>
           ${newRuleObj
-            ? `<div class="next-rule-preview"><strong>내일(DAY ${state.day + 1}) 추가 규칙 예고:</strong> ${newRuleObj.text}</div>`
+            ? `
+              <div class="stage-preview-row">
+                <div class="stage-preview-thumb">${renderAssetHTML(nextStageSrc, `DAY ${state.day + 1} 손님 예고`, "단계 이미지")}</div>
+                <div class="stage-preview-info">
+                  <strong>내일(DAY ${state.day + 1}) 추가 규칙 예고</strong>
+                  <span>${newRuleObj.text}</span>
+                </div>
+              </div>
+            `
             : `<div class="next-rule-preview"><strong>3일차 야간 알바 완주!</strong> 역대 최고 누적 급여: ${money(state.bestTotalEarnings)} · 최고 시급: ${money(state.bestWage)}</div>`
           }
           <div class="modal-actions">
@@ -2336,16 +2348,22 @@
         closeZoom();
         el.btnApprove.disabled = true;
         el.btnDeny.disabled = true;
+        el.customerAssetSlot.className = "asset-slot customer-asset-slot";
         el.customerAssetSlot.innerHTML = renderAssetHTML(ASSETS.customer, "손님 대기", "ASSETS.customer");
         renderRulesForDay();
         updateHUD();
 
         el.modalBox.innerHTML = `
-          <h1 class="modal-title">심야 편의점 진상 손님 (3단계 완성)</h1>
+          <h1 class="modal-title">심야 편의점 진상 손님</h1>
+          <div class="stage-preview-row">
+            <div class="stage-preview-thumb">${renderAssetHTML(ASSETS.stages[1], "DAY 1 심야 카운터", "출근 준비")}</div>
+            <div class="stage-preview-info">
+              <strong>DAY 1 ~ DAY 3 야간 아르바이트</strong>
+              <span>서류(신분증·쿠폰·영수증)와 손님 모습을 비교해 제한 시간(${GUEST_TIME_LIMIT}초) 안에 [승인] 또는 [거절]을 판정하세요.</span>
+            </div>
+          </div>
           <p class="modal-desc">
-            <strong>DAY 1 ~ DAY 3</strong>까지 매일 새로운 규칙이 1개씩 추가됩니다.<br />
-            신분증·쿠폰·영수증을 클릭해 확대하고, 제한 시간(<strong>${GUEST_TIME_LIMIT}초</strong>) 안에 판정하세요.<br />
-            맞히면 시급 +${money(WAGE_UP)}, 틀리거나 시간 초과 시 벌금 ${money(FINE_PENALTY)}이 적용됩니다.
+            정답 시 시급 +${money(WAGE_UP)}, 오답·시간 초과 시 벌금 ${money(FINE_PENALTY)}이 부과됩니다.
           </p>
           <div class="result-table tabular">
             <div class="result-row"><span>근무 일차</span><span>DAY 1 ~ DAY ${MAX_DAY} (일차별 ${SHIFT_SECONDS}초)</span></div>
