@@ -1,0 +1,6 @@
+{
+  "name": "심야 편의점 진상 손님",
+  "description": "서류와 대사의 모순을 찾아 승인·거절을 판정하는 페이퍼 플리즈풍 도트 레트로 심야 편의점 알바 웹 게임",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
